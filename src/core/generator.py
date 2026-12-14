@@ -347,7 +347,8 @@ function render(rows){{
   list.innerHTML='';
   if(emptyState)emptyState.hidden=rows.length>0;
   if(statPrimary)statPrimary.textContent=String(rows.length);
-  for(const r of rows){{
+  const displayRows=appType==='todo'&&!hasDatabase?[...rows].reverse():rows;
+  for(const r of displayRows){{
     const li=document.createElement('li');
     const text=document.createElement('span');
     text.textContent=r.title+(r.value?'  ·  '+r.value:'');
